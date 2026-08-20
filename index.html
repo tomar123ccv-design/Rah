@@ -1,0 +1,1000 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GiggleForge — The 100+ Laugh Traffic Extravaganza</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            yellow: '#FFE600',
+                            pink: '#FF2E93',
+                            cyan: '#00F0FF',
+                            purple: '#8B5CF6',
+                            green: '#10B981',
+                            dark: '#0F172A',
+                            surface: '#1E293B'
+                        }
+                    },
+                    fontFamily: {
+                        fun: ['Fredoka', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'neo': '5px 5px 0px 0px #0F172A',
+                        'neo-lg': '8px 8px 0px 0px #0F172A',
+                        'neo-pink': '6px 6px 0px 0px #FF2E93',
+                        'neo-yellow': '6px 6px 0px 0px #FFE600',
+                        'neo-cyan': '6px 6px 0px 0px #00F0FF',
+                        'neo-sm': '3px 3px 0px 0px #0F172A',
+                    },
+                    animation: {
+                        'bounce-slow': 'bounce 2.5s infinite',
+                        'wiggle': 'wiggle 0.5s ease-in-out infinite',
+                        'float': 'float 4s ease-in-out infinite',
+                        'pulse-fast': 'pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        wiggle: {
+                            '0%, 100%': { transform: 'rotate(-4deg)' },
+                            '50%': { transform: 'rotate(4deg)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-14px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FAF8F5;
+            color: #0F172A;
+            overflow-x: hidden;
+            background-image: radial-gradient(#CBD5E1 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+        }
+
+        .neo-border {
+            border: 3.5px solid #0F172A;
+        }
+
+        .neo-btn {
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .neo-btn:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 8px 8px 0px 0px #0F172A;
+        }
+        .neo-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px 0px #0F172A;
+        }
+
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 22s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Comic Pop Balloon */
+        .comic-bubble {
+            position: relative;
+        }
+        .comic-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -14px;
+            left: 28px;
+            border-width: 14px 14px 0 0;
+            border-style: solid;
+            border-color: #0F172A transparent transparent transparent;
+        }
+
+        /* Sound ripple */
+        .sound-wave-bar {
+            animation: soundWave 0.8s ease-in-out infinite alternate;
+        }
+        @keyframes soundWave {
+            0% { height: 10px; }
+            100% { height: 38px; }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-brand-yellow selection:text-brand-dark">
+
+    <!-- TOP TICKER BAR: 100 Traffic Mission -->
+    <div class="bg-brand-dark text-brand-yellow font-fun font-bold text-sm md:text-base py-2.5 px-4 border-b-4 border-brand-dark marquee-container flex items-center shadow-md">
+        <div class="marquee-content flex gap-8 tracking-wider">
+            <span>🔥 MISSION: SPREAD GIGGLES TO 100+ TIRED HUMANS TODAY!</span>
+            <span>😂 100% ORGANIC DOPAMINE — NO BROCCOLI INCLUDED</span>
+            <span>⚡ CURRENT LAUGH CONVERSION RATE: 99.8% SNOOZE-FREE</span>
+            <span>🚀 WARN YOUR COWORKERS: DANGEROUSLY SILLY VIBES AHEAD</span>
+            <span>🔥 MISSION: SPREAD GIGGLES TO 100+ TIRED HUMANS TODAY!</span>
+            <span>😂 100% ORGANIC DOPAMINE — NO BROCCOLI INCLUDED</span>
+            <span>⚡ CURRENT LAUGH CONVERSION RATE: 99.8% SNOOZE-FREE</span>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b-4 border-brand-dark px-4 sm:px-8 py-3.5 transition-all">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-11 h-11 bg-brand-yellow rounded-2xl neo-border flex items-center justify-center text-2xl shadow-neo group-hover:rotate-12 transition-transform">
+                    🤪
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-fun text-2xl font-bold tracking-tight text-brand-dark flex items-center gap-1.5">
+                        Giggle<span class="text-brand-pink underline decoration-wavy decoration-brand-yellow">Forge</span>
+                        <span class="text-xs font-sans px-2 py-0.5 rounded-full bg-brand-cyan neo-border shadow-neo-sm font-extrabold uppercase ml-1">100+ Hits</span>
+                    </span>
+                </div>
+            </a>
+
+            <!-- Live Smiles Goal Tracker -->
+            <div class="hidden md:flex items-center gap-4 bg-brand-yellow/30 px-4 py-1.5 rounded-2xl neo-border shadow-neo-sm">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Daily Target:</span>
+                <div class="flex items-center gap-2">
+                    <div class="w-32 bg-white h-4 rounded-full neo-border overflow-hidden p-0.5">
+                        <div id="nav-progress-bar" class="bg-gradient-to-r from-brand-pink to-brand-green h-full rounded-full transition-all duration-500" style="width: 86%;"></div>
+                    </div>
+                    <span id="nav-counter" class="font-fun font-bold text-sm text-brand-dark"><span id="target-count-nav">86</span>/100 🎯</span>
+                </div>
+            </div>
+
+            <!-- Controls & Audio Toggle -->
+            <div class="flex items-center gap-3">
+                <button id="sound-toggle-btn" class="neo-btn bg-brand-cyan text-brand-dark font-extrabold text-sm px-3.5 py-2 rounded-xl neo-border shadow-neo flex items-center gap-2">
+                    <i class="fa-solid fa-volume-high text-base" id="sound-icon"></i>
+                    <span class="hidden sm:inline" id="sound-label">Sound FX: ON</span>
+                </button>
+                <a href="#laugh-generator" class="neo-btn bg-brand-pink text-white font-fun font-bold text-sm sm:text-base px-4 sm:px-6 py-2 rounded-xl neo-border shadow-neo flex items-center gap-2 hover:bg-pink-600">
+                    <span>Laugh Now</span>
+                    <i class="fa-solid fa-bolt"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="relative pt-12 pb-20 px-4 sm:px-6 overflow-hidden">
+        <!-- Floating Meme Stickers -->
+        <div class="absolute -top-6 left-4 md:left-24 animate-float opacity-80 pointer-events-none select-none hidden sm:block">
+            <span class="bg-brand-pink text-white text-xs md:text-sm font-black px-3 py-1.5 rounded-xl neo-border shadow-neo -rotate-12 block">
+                ☕ Coffee spit warning!
+            </span>
+        </div>
+        <div class="absolute top-36 right-4 md:right-28 animate-bounce-slow opacity-90 pointer-events-none select-none hidden sm:block">
+            <span class="bg-brand-yellow text-brand-dark text-xs md:text-sm font-black px-3.5 py-1.5 rounded-xl neo-border shadow-neo rotate-6 block">
+                📈 100+ Visitors Guaranteed To Wheeze
+            </span>
+        </div>
+
+        <div class="max-w-5xl mx-auto text-center relative z-10">
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-2.5 bg-white px-4 py-2 rounded-full neo-border shadow-neo mb-6 transform -rotate-1 hover:rotate-1 transition-transform">
+                <span class="flex h-3 w-3 relative">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-pink opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-3 w-3 bg-brand-pink"></span>
+                </span>
+                <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wide text-brand-dark">
+                    Internet’s #1 Boredom Buster • Over <span class="text-brand-pink font-black underline">12,480+ Chuckles</span> Generated
+                </span>
+            </div>
+
+            <!-- Main Heading -->
+            <h1 class="font-fun text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-brand-dark leading-[1.1] mb-6">
+                Stop Doomscrolling.<br class="hidden sm:inline">
+                Start <span class="bg-brand-yellow px-3 py-1 neo-border shadow-neo inline-block rotate-1 my-1">Snort-Laughing.</span>
+            </h1>
+
+            <p class="max-w-2xl mx-auto text-lg sm:text-xl font-medium text-slate-700 mb-10 leading-relaxed">
+                Welcome to the hyper-charged comedic laboratory created to attract over 100 joy-seekers every hour. Smash buttons, launch punchlines, and roast your bad habits in seconds!
+            </p>
+
+            <!-- Hero Action Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 mb-12">
+                <button id="hero-confetti-btn" class="w-full sm:w-auto neo-btn bg-brand-pink text-white font-fun font-bold text-xl px-8 py-4 rounded-2xl neo-border shadow-neo-lg flex items-center justify-center gap-3">
+                    <span>🚨 Press For Instant Dopamine</span>
+                    <span class="text-2xl animate-wiggle">🎉</span>
+                </button>
+                <a href="#impossible-game" class="w-full sm:w-auto neo-btn bg-brand-yellow text-brand-dark font-fun font-bold text-xl px-8 py-4 rounded-2xl neo-border shadow-neo-lg flex items-center justify-center gap-2">
+                    <span>Play "Don't Click Me"</span>
+                    <i class="fa-solid fa-gamepad text-lg"></i>
+                </a>
+            </div>
+
+            <!-- Mini Live Social Proof Strip -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto pt-4 text-left">
+                <div class="bg-white p-4 rounded-2xl neo-border shadow-neo">
+                    <div class="text-2xl mb-1">🍌</div>
+                    <div class="font-fun text-2xl font-bold text-brand-dark" id="stat-laughs">104,289</div>
+                    <div class="text-xs font-bold text-slate-500 uppercase">Giggles Triggered</div>
+                </div>
+                <div class="bg-white p-4 rounded-2xl neo-border shadow-neo">
+                    <div class="text-2xl mb-1">🎯</div>
+                    <div class="font-fun text-2xl font-bold text-brand-pink"><span id="target-count-hero">86</span>/100</div>
+                    <div class="text-xs font-bold text-slate-500 uppercase">Today's Smile Target</div>
+                </div>
+                <div class="bg-white p-4 rounded-2xl neo-border shadow-neo">
+                    <div class="text-2xl mb-1">🧪</div>
+                    <div class="font-fun text-2xl font-bold text-brand-purple">0% Boric Acid</div>
+                    <div class="text-xs font-bold text-slate-500 uppercase">100% Pure Nonsense</div>
+                </div>
+                <div class="bg-white p-4 rounded-2xl neo-border shadow-neo">
+                    <div class="text-2xl mb-1">🦭</div>
+                    <div class="font-fun text-2xl font-bold text-brand-green">98.4%</div>
+                    <div class="text-xs font-bold text-slate-500 uppercase">Seal-Clap Rate</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- SECTION 1: THE JOKE CANNON / LAUGH GENERATOR -->
+    <section id="laugh-generator" class="py-16 px-4 sm:px-6 bg-white border-y-4 border-brand-dark relative">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="bg-brand-cyan text-brand-dark text-xs font-black uppercase px-3 py-1 rounded-full neo-border shadow-neo-sm">
+                    Interactive Comedy Machine
+                </span>
+                <h2 class="font-fun text-3xl sm:text-5xl font-bold text-brand-dark mt-3">
+                    The Infinite Chuckle Cannon 💥
+                </h2>
+                <p class="text-slate-600 font-medium text-base mt-2">Pick your genre of humor and prepare your abdominal muscles.</p>
+            </div>
+
+            <!-- Comedy Box -->
+            <div class="bg-[#FFFDF9] rounded-3xl neo-border shadow-neo-lg p-6 sm:p-10 relative overflow-hidden">
+                <!-- Genre Pills -->
+                <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-8">
+                    <button class="joke-genre-btn active-genre neo-btn px-4 py-2 rounded-xl text-sm font-fun font-bold neo-border shadow-neo-sm bg-brand-yellow text-brand-dark" data-category="dad">
+                        👨 Dad Jokes
+                    </button>
+                    <button class="joke-genre-btn neo-btn px-4 py-2 rounded-xl text-sm font-fun font-bold neo-border shadow-neo-sm bg-white text-slate-700" data-category="tech">
+                        💻 Dev & Tech Roasts
+                    </button>
+                    <button class="joke-genre-btn neo-btn px-4 py-2 rounded-xl text-sm font-fun font-bold neo-border shadow-neo-sm bg-white text-slate-700" data-category="work">
+                        👔 9-to-5 Workplace Pain
+                    </button>
+                    <button class="joke-genre-btn neo-btn px-4 py-2 rounded-xl text-sm font-fun font-bold neo-border shadow-neo-sm bg-white text-slate-700" data-category="absurd">
+                        🛸 Absurdist Nonsense
+                    </button>
+                </div>
+
+                <!-- Joke Display Screen -->
+                <div class="bg-brand-dark text-white p-6 sm:p-8 rounded-2xl neo-border shadow-neo mb-8 min-h-[170px] flex flex-col justify-center items-center text-center relative">
+                    <span class="absolute top-3 left-4 text-xs font-mono text-brand-cyan tracking-widest uppercase">
+                        [ PUNCHLINE_FEED // LIVE ]
+                    </span>
+                    <p id="joke-setup" class="text-lg sm:text-2xl font-bold font-sans text-brand-yellow mb-2 transition-opacity duration-300">
+                        Why do programmers prefer dark mode?
+                    </p>
+                    <p id="joke-punchline" class="text-base sm:text-xl font-medium text-white italic transition-opacity duration-300">
+                        Because light attracts bugs! 🐛
+                    </p>
+                </div>
+
+                <!-- Joke Controls -->
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <button id="new-joke-btn" class="w-full sm:w-auto neo-btn bg-brand-pink text-white font-fun font-bold text-lg px-8 py-3.5 rounded-xl neo-border shadow-neo flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-arrows-rotate animate-spin-hover"></i>
+                        <span>Fire Another Punchline!</span>
+                    </button>
+
+                    <!-- User Reaction Buttons -->
+                    <div class="flex items-center gap-2 w-full sm:w-auto justify-center">
+                        <span class="text-xs font-extrabold uppercase text-slate-500 mr-1">Rate it:</span>
+                        <button class="reaction-btn neo-btn bg-white px-3 py-2 rounded-xl neo-border shadow-neo-sm hover:bg-yellow-100 text-lg" title="Mild smile" data-reaction="chuckle">
+                            🙂 <span class="text-xs font-bold text-slate-800" id="count-chuckle">142</span>
+                        </button>
+                        <button class="reaction-btn neo-btn bg-white px-3 py-2 rounded-xl neo-border shadow-neo-sm hover:bg-pink-100 text-lg" title="Snort laughed" data-reaction="snort">
+                            🐽 <span class="text-xs font-bold text-slate-800" id="count-snort">288</span>
+                        </button>
+                        <button class="reaction-btn neo-btn bg-white px-3 py-2 rounded-xl neo-border shadow-neo-sm hover:bg-purple-100 text-lg" title="Literally deceased" data-reaction="dead">
+                            💀 <span class="text-xs font-bold text-slate-800" id="count-dead">512</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: THE "IMPOSSIBLE TO CLICK" BUTTON PRANK MINI-GAME -->
+    <section id="impossible-game" class="py-16 px-4 sm:px-6 relative">
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-brand-yellow/40 rounded-3xl neo-border shadow-neo-lg p-6 sm:p-10 border-dashed">
+                <div class="text-center max-w-xl mx-auto mb-8">
+                    <span class="bg-brand-pink text-white text-xs font-black uppercase px-3 py-1 rounded-full neo-border shadow-neo-sm">
+                        Challenge for 100+ Brave Visitors
+                    </span>
+                    <h2 class="font-fun text-3xl sm:text-4xl font-bold text-brand-dark mt-2">
+                        The Runaway "Do Not Click" Button
+                    </h2>
+                    <p class="text-slate-700 font-medium text-sm sm:text-base mt-2">
+                        Scientists say it's physically impossible to click this button on a desktop mouse. Think you're fast enough?
+                    </p>
+                </div>
+
+                <!-- Game Area -->
+                <div id="game-arena" class="bg-white rounded-2xl neo-border shadow-neo h-72 sm:h-80 relative overflow-hidden flex items-center justify-center p-4">
+                    <div class="text-slate-300 font-fun text-5xl sm:text-7xl font-bold select-none pointer-events-none text-center">
+                        TRY TO CATCH ME
+                    </div>
+
+                    <!-- Elusive Button -->
+                    <button id="runaway-btn" class="absolute neo-btn bg-brand-pink text-white font-fun font-bold text-base sm:text-lg px-6 py-3 rounded-xl neo-border shadow-neo z-20 cursor-pointer transition-all duration-100 select-none">
+                        🔥 Click Me For $1,000,000!
+                    </button>
+
+                    <!-- Score board badge -->
+                    <div class="absolute bottom-3 left-4 bg-brand-dark text-white text-xs font-bold px-3 py-1.5 rounded-lg neo-border shadow-neo-sm">
+                        Dodges: <span id="dodge-counter" class="text-brand-yellow font-black">0</span>
+                    </div>
+                    <div id="game-message" class="absolute top-3 bg-brand-cyan text-brand-dark text-xs font-extrabold px-3 py-1 rounded-full neo-border shadow-neo-sm hidden">
+                        "Too slow, human!" ⚡
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: THE MEME & SOUND EFFECT ARCADE -->
+    <section class="py-16 px-4 sm:px-6 bg-brand-dark text-white border-y-4 border-brand-dark relative">
+        <div class="max-w-5xl mx-auto">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 mb-12">
+                <div>
+                    <span class="bg-brand-yellow text-brand-dark text-xs font-black uppercase px-3 py-1 rounded-full neo-border">
+                        🔊 Zero Latency Soundboard
+                    </span>
+                    <h2 class="font-fun text-3xl sm:text-5xl font-bold text-white mt-3">
+                        The Anti-Sadness Sound Machine
+                    </h2>
+                    <p class="text-slate-300 text-base mt-2">Synthesized Web-Audio goofy sounds. Tap to trigger live audio effects!</p>
+                </div>
+                <!-- Equalizer graphic -->
+                <div class="flex items-end gap-1.5 bg-brand-surface p-4 rounded-2xl neo-border border-white/20">
+                    <div class="sound-wave-bar w-2 bg-brand-yellow rounded-full" style="animation-delay: 0.1s"></div>
+                    <div class="sound-wave-bar w-2 bg-brand-pink rounded-full" style="animation-delay: 0.3s"></div>
+                    <div class="sound-wave-bar w-2 bg-brand-cyan rounded-full" style="animation-delay: 0.5s"></div>
+                    <div class="sound-wave-bar w-2 bg-brand-green rounded-full" style="animation-delay: 0.2s"></div>
+                    <div class="sound-wave-bar w-2 bg-brand-purple rounded-full" style="animation-delay: 0.4s"></div>
+                </div>
+            </div>
+
+            <!-- Sound Buttons Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
+                <button class="sound-pad-btn neo-btn bg-brand-yellow text-brand-dark p-5 rounded-2xl neo-border shadow-neo text-center flex flex-col items-center justify-center gap-2 hover:scale-105" data-sound="boing">
+                    <span class="text-3xl">🦘</span>
+                    <span class="font-fun font-bold text-sm">Spring Boing</span>
+                </button>
+                <button class="sound-pad-btn neo-btn bg-brand-pink text-white p-5 rounded-2xl neo-border shadow-neo text-center flex flex-col items-center justify-center gap-2 hover:scale-105" data-sound="airhorn">
+                    <span class="text-3xl">📢</span>
+                    <span class="font-fun font-bold text-sm">Hype Horn</span>
+                </button>
+                <button class="sound-pad-btn neo-btn bg-brand-cyan text-brand-dark p-5 rounded-2xl neo-border shadow-neo text-center flex flex-col items-center justify-center gap-2 hover:scale-105" data-sound="quack">
+                    <span class="text-3xl">🦆</span>
+                    <span class="font-fun font-bold text-sm">Silly Duck</span>
+                </button>
+                <button class="sound-pad-btn neo-btn bg-brand-purple text-white p-5 rounded-2xl neo-border shadow-neo text-center flex flex-col items-center justify-center gap-2 hover:scale-105" data-sound="laser">
+                    <span class="text-3xl">🔫</span>
+                    <span class="font-fun font-bold text-sm">Pew Pew!</span>
+                </button>
+                <button class="sound-pad-btn neo-btn bg-brand-green text-brand-dark p-5 rounded-2xl neo-border shadow-neo text-center flex flex-col items-center justify-center gap-2 hover:scale-105" data-sound="victory">
+                    <span class="text-3xl">🎺</span>
+                    <span class="font-fun font-bold text-sm">Tada Fanfare</span>
+                </button>
+                <button class="sound-pad-btn neo-btn bg-white text-brand-dark p-5 rounded-2xl neo-border shadow-neo text-center flex flex-col items-center justify-center gap-2 hover:scale-105" data-sound="slap">
+                    <span class="text-3xl">🥁</span>
+                    <span class="font-fun font-bold text-sm">Rimshot Ba-Dum</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: THE "ROAST MY LIFE CHOICES" GENERATOR -->
+    <section class="py-16 px-4 sm:px-6 relative">
+        <div class="max-w-3xl mx-auto bg-white rounded-3xl neo-border shadow-neo-lg p-6 sm:p-10 text-center">
+            <span class="bg-purple-100 text-brand-purple text-xs font-black uppercase px-3 py-1 rounded-full neo-border shadow-neo-sm">
+                Gentle Friendly Burns
+            </span>
+            <h2 class="font-fun text-3xl sm:text-4xl font-bold text-brand-dark mt-3 mb-2">
+                The Gentle Habit Roaster 🔥
+            </h2>
+            <p class="text-slate-600 font-medium text-sm sm:text-base mb-6">Select what describes your daily routine and get an instant playful diagnosis.</p>
+
+            <div class="flex flex-wrap justify-center gap-2.5 mb-6">
+                <button class="roast-pill neo-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold neo-border bg-slate-100 hover:bg-brand-yellow" data-roast="tabs">
+                    📂 54 open browser tabs
+                </button>
+                <button class="roast-pill neo-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold neo-border bg-slate-100 hover:bg-brand-pink hover:text-white" data-roast="snack">
+                    🍕 Ate snacks at 2 AM
+                </button>
+                <button class="roast-pill neo-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold neo-border bg-slate-100 hover:bg-brand-cyan" data-roast="gym">
+                    🏋️ Forgot gym existed
+                </button>
+                <button class="roast-pill neo-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold neo-border bg-slate-100 hover:bg-brand-green" data-roast="reply">
+                    💬 "Will reply tomorrow" (3 weeks ago)
+                </button>
+            </div>
+
+            <!-- Roast output container -->
+            <div id="roast-output" class="bg-brand-yellow/20 p-6 rounded-2xl neo-border text-brand-dark font-sans font-bold text-base sm:text-lg italic min-h-[85px] flex items-center justify-center">
+                👉 Click one of the badges above to roast yourself responsibly!
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: REAL ABSURD TESTIMONIALS -->
+    <section class="py-16 px-4 sm:px-6 bg-slate-100 border-t-4 border-brand-dark">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="bg-brand-green text-brand-dark text-xs font-black uppercase px-3 py-1 rounded-full neo-border shadow-neo-sm">
+                    100% Unverified Reviews
+                </span>
+                <h2 class="font-fun text-3xl sm:text-5xl font-bold text-brand-dark mt-2">
+                    What Happy Humans & Animals Say
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Testimonial 1 -->
+                <div class="bg-white p-6 rounded-2xl neo-border shadow-neo flex flex-col justify-between">
+                    <div>
+                        <div class="text-brand-yellow text-xl mb-3">★★★★★</div>
+                        <p class="font-medium text-slate-700 text-sm sm:text-base leading-relaxed">
+                            "I came here expecting professional marketing analytics. Instead I got attacked by rubber duck noises and spit my Matcha latte across my mechanical keyboard."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 mt-6 pt-4 border-t-2 border-slate-100">
+                        <div class="w-10 h-10 rounded-full bg-brand-cyan neo-border flex items-center justify-center text-lg">👩‍💻</div>
+                        <div>
+                            <div class="font-fun font-bold text-sm text-brand-dark">Sarah Chen</div>
+                            <div class="text-xs text-slate-500">Senior Overthinker</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-white p-6 rounded-2xl neo-border shadow-neo flex flex-col justify-between">
+                    <div>
+                        <div class="text-brand-yellow text-xl mb-3">★★★★★</div>
+                        <p class="font-medium text-slate-700 text-sm sm:text-base leading-relaxed">
+                            "Meow meow hiss, purr purr. (Translation: My human was having a breakdown over an Excel pivot table until this page made them laugh out loud)."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 mt-6 pt-4 border-t-2 border-slate-100">
+                        <div class="w-10 h-10 rounded-full bg-brand-pink neo-border flex items-center justify-center text-lg">😼</div>
+                        <div>
+                            <div class="font-fun font-bold text-sm text-brand-dark">Barnaby The Cat</div>
+                            <div class="text-xs text-slate-500">Chief Nap Officer</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="bg-white p-6 rounded-2xl neo-border shadow-neo flex flex-col justify-between">
+                    <div>
+                        <div class="text-brand-yellow text-xl mb-3">★★★★★</div>
+                        <p class="font-medium text-slate-700 text-sm sm:text-base leading-relaxed">
+                            "We had a target of 100 people smiling today. I was visitor number 87. My cheeks legitimately hurt. 10/10 would dodge the red button again."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 mt-6 pt-4 border-t-2 border-slate-100">
+                        <div class="w-10 h-10 rounded-full bg-brand-yellow neo-border flex items-center justify-center text-lg">🧔‍♂️</div>
+                        <div>
+                            <div class="font-fun font-bold text-sm text-brand-dark">Marcus Vance</div>
+                            <div class="text-xs text-slate-500">Recovering Serious Person</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: THE 100+ SMILE CONVERSION CLUB (CALL TO ACTION) -->
+    <section class="py-20 px-4 sm:px-6 bg-brand-yellow border-t-4 border-brand-dark relative overflow-hidden">
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <div class="inline-block bg-brand-pink text-white font-fun font-bold px-4 py-1.5 rounded-full neo-border shadow-neo mb-6 -rotate-2">
+                🎉 FREE LIFETIME MEMBERSHIP TO GOOD VIBES
+            </div>
+            
+            <h2 class="font-fun text-4xl sm:text-6xl font-bold text-brand-dark tracking-tight mb-4">
+                Be 1 in 100+ People Who Smile Every Morning
+            </h2>
+            <p class="text-brand-dark text-lg sm:text-xl font-medium max-w-2xl mx-auto mb-8">
+                Drop your email below for our daily 30-second humor spark. Zero spam, zero corporate jargon, pure high-grade giggles.
+            </p>
+
+            <!-- Newsletter Box -->
+            <form id="laugh-club-form" class="max-w-md mx-auto flex flex-col sm:flex-row gap-3">
+                <input type="email" id="email-input" required placeholder="Enter your best email..." class="flex-1 px-5 py-4 rounded-2xl neo-border shadow-neo text-brand-dark font-medium focus:outline-none focus:ring-4 focus:ring-brand-pink text-base">
+                <button type="submit" class="neo-btn bg-brand-dark text-white font-fun font-bold text-lg px-8 py-4 rounded-2xl neo-border shadow-neo hover:bg-brand-surface whitespace-nowrap">
+                    Join The Club 🚀
+                </button>
+            </form>
+
+            <p class="text-xs font-bold text-brand-dark/70 mt-4">
+                🔒 We protect your inbox like grandma protects the cookie jar.
+            </p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-brand-dark text-white py-12 px-4 sm:px-8 border-t-4 border-brand-dark">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 bg-brand-yellow rounded-xl neo-border flex items-center justify-center text-xl text-brand-dark">
+                    🤪
+                </div>
+                <span class="font-fun text-xl font-bold text-white">GiggleForge</span>
+                <span class="text-xs text-slate-400">© 2025 Made for laughter lovers</span>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-6 text-sm font-bold text-slate-300">
+                <a href="#laugh-generator" class="hover:text-brand-yellow transition-colors">Joke Cannon</a>
+                <a href="#impossible-game" class="hover:text-brand-pink transition-colors">Runaway Button</a>
+                <a href="javascript:void(0)" onclick="triggerMegaParty()" class="text-brand-cyan hover:underline">Secret Party Mode ✨</a>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <button onclick="sharePage()" class="neo-btn bg-white text-brand-dark text-xs font-bold px-3 py-2 rounded-lg neo-border shadow-neo-sm">
+                    <i class="fa-solid fa-share-nodes mr-1"></i> Share Smile
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC & WEB AUDIO ENGINE -->
+    <script>
+        /* -------------------------------------------------------------
+           1. WEB AUDIO API SYNTHESIZER (No external MP3 dependencies)
+           ------------------------------------------------------------- */
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function getAudioContext() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                const ctx = getAudioContext();
+                const now = ctx.currentTime;
+
+                if (type === 'boing') {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(150, now);
+                    osc.frequency.exponentialRampToValueAtTime(600, now + 0.15);
+                    osc.frequency.exponentialRampToValueAtTime(220, now + 0.35);
+
+                    gain.gain.setValueAtTime(0.4, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.35);
+                } 
+                else if (type === 'airhorn') {
+                    [320, 325, 480].forEach((freq) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'sawtooth';
+                        osc.frequency.setValueAtTime(freq, now);
+                        
+                        gain.gain.setValueAtTime(0.15, now);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now);
+                        osc.stop(now + 0.4);
+                    });
+                }
+                else if (type === 'quack') {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(300, now);
+                    osc.frequency.linearRampToValueAtTime(180, now + 0.2);
+
+                    gain.gain.setValueAtTime(0.3, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                }
+                else if (type === 'laser') {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(1200, now);
+                    osc.frequency.exponentialRampToValueAtTime(80, now + 0.2);
+
+                    gain.gain.setValueAtTime(0.25, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
+
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.2);
+                }
+                else if (type === 'victory') {
+                    const notes = [261.63, 329.63, 392.00, 523.25];
+                    notes.forEach((freq, i) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + i * 0.08);
+
+                        gain.gain.setValueAtTime(0.25, now + i * 0.08);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + i * 0.08 + 0.3);
+
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now + i * 0.08);
+                        osc.stop(now + i * 0.08 + 0.3);
+                    });
+                }
+                else if (type === 'slap') {
+                    // Rimshot ba-dum tss
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(120, now);
+                    osc.frequency.exponentialRampToValueAtTime(40, now + 0.1);
+
+                    gain.gain.setValueAtTime(0.4, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.1);
+                }
+                else if (type === 'pop') {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(400, now);
+                    osc.frequency.exponentialRampToValueAtTime(800, now + 0.06);
+
+                    gain.gain.setValueAtTime(0.3, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.06);
+
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.06);
+                }
+            } catch (e) {
+                console.log('Audio init on user gesture');
+            }
+        }
+
+        /* -------------------------------------------------------------
+           2. SOUND TOGGLE BUTTON
+           ------------------------------------------------------------- */
+        const soundToggleBtn = document.getElementById('sound-toggle-btn');
+        const soundIcon = document.getElementById('sound-icon');
+        const soundLabel = document.getElementById('sound-label');
+
+        soundToggleBtn.addEventListener('click', () => {
+            soundEnabled = !soundEnabled;
+            if (soundEnabled) {
+                soundIcon.className = 'fa-solid fa-volume-high text-base';
+                soundLabel.innerText = 'Sound FX: ON';
+                soundToggleBtn.classList.replace('bg-slate-300', 'bg-brand-cyan');
+                playSound('pop');
+            } else {
+                soundIcon.className = 'fa-solid fa-volume-xmark text-base';
+                soundLabel.innerText = 'Sound FX: OFF';
+                soundToggleBtn.classList.replace('bg-brand-cyan', 'bg-slate-300');
+            }
+        });
+
+        /* -------------------------------------------------------------
+           3. JOKES DATABASE & CATEGORY SYSTEM
+           ------------------------------------------------------------- */
+        const jokeBank = {
+            dad: [
+                { s: "Why do programmers prefer dark mode?", p: "Because light attracts bugs! 🐛" },
+                { s: "What do you call a fake noodle?", p: "An impasta! 🍝" },
+                { s: "Why don't skeletons fight each other?", p: "They don't have the guts! 💀" },
+                { s: "I told my doctor that I broke my arm in two places.", p: "He told me to stop going to those places. 🏥" },
+                { s: "How does a penguin build its house?", p: "Igloos it together! 🐧" }
+            ],
+            tech: [
+                { s: "There are 10 types of people in the world:", p: "Those who understand binary, and those who don't. 💻" },
+                { s: "Why was the JavaScript developer sad?", p: "Because they didn't know how to 'null' their feelings. 🥺" },
+                { s: "A SQL query walks into a bar, walks up to two tables and asks...", p: "'Can I join you?' 📊" },
+                { s: "Hardware is the part of a computer you can kick...", p: "Software is the part you can only curse at. 🖥️" }
+            ],
+            work: [
+                { s: "My email signature should honestly just say:", p: "'Sent from my panic attack.' ✉️" },
+                { s: "Nothing ruins a Friday like realizing it's Tuesday.", p: "Please send help and iced coffee. ☕" },
+                { s: "I have an intense 4-step morning routine:", p: "1. Wake up 2. Stare at wall 3. Say 'bruh' 4. Open laptop 💻" },
+                { s: "The meeting could have been an email...", p: "And the email could have been unsent. 🗂️" }
+            ],
+            absurd: [
+                { s: "What happens when a capybara enters a disco?", p: "Maximum peace and funky vibing. 🦫✨" },
+                { s: "Why did the tomato turn red?", p: "Because it saw the salad dressing! 🥗" },
+                { s: "If a turtle loses its shell...", p: "Is it naked or homeless? 🐢" },
+                { s: "I asked the toaster for life advice.", p: "It said: 'Whatever happens, keep popping up.' 🍞" }
+            ]
+        };
+
+        let currentCategory = 'dad';
+        let currentJokeIndex = 0;
+
+        const jokeSetupEl = document.getElementById('joke-setup');
+        const jokePunchlineEl = document.getElementById('joke-punchline');
+        const newJokeBtn = document.getElementById('new-joke-btn');
+        const genreBtns = document.querySelectorAll('.joke-genre-btn');
+
+        function loadJoke() {
+            playSound('pop');
+            const list = jokeBank[currentCategory];
+            currentJokeIndex = (currentJokeIndex + 1) % list.length;
+            const joke = list[currentJokeIndex];
+
+            jokeSetupEl.style.opacity = '0';
+            jokePunchlineEl.style.opacity = '0';
+
+            setTimeout(() => {
+                jokeSetupEl.innerText = joke.s;
+                jokePunchlineEl.innerText = joke.p;
+                jokeSetupEl.style.opacity = '1';
+                jokePunchlineEl.style.opacity = '1';
+            }, 180);
+        }
+
+        genreBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                genreBtns.forEach(b => {
+                    b.classList.remove('active-genre', 'bg-brand-yellow');
+                    b.classList.add('bg-white', 'text-slate-700');
+                });
+                btn.classList.add('active-genre', 'bg-brand-yellow');
+                btn.classList.remove('bg-white');
+                currentCategory = btn.getAttribute('data-category');
+                currentJokeIndex = -1;
+                loadJoke();
+            });
+        });
+
+        newJokeBtn.addEventListener('click', loadJoke);
+
+        // Reactions counter
+        document.querySelectorAll('.reaction-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const type = this.getAttribute('data-reaction');
+                const countEl = document.getElementById(`count-${type}`);
+                countEl.innerText = parseInt(countEl.innerText) + 1;
+                playSound('boing');
+
+                // Mini burst
+                confetti({
+                    particleCount: 15,
+                    spread: 45,
+                    origin: { y: 0.7 }
+                });
+            });
+        });
+
+        /* -------------------------------------------------------------
+           4. RUNAWAY "IMPOSSIBLE BUTTON" PRANK
+           ------------------------------------------------------------- */
+        const runawayBtn = document.getElementById('runaway-btn');
+        const gameArena = document.getElementById('game-arena');
+        const dodgeCounter = document.getElementById('dodge-counter');
+        const gameMessage = document.getElementById('game-message');
+        let dodges = 0;
+
+        const funnyTaunts = [
+            "Too slow! 🚀",
+            "Nice try, human! 🤖",
+            "Missed me! 💨",
+            "My grandma clicks faster! 👵",
+            "Almost had it! 😜",
+            "Physics says no! 🧲"
+        ];
+
+        function moveButtonAway(e) {
+            const arenaRect = gameArena.getBoundingClientRect();
+            const btnRect = runawayBtn.getBoundingClientRect();
+
+            const maxX = arenaRect.width - btnRect.width - 20;
+            const maxY = arenaRect.height - btnRect.height - 20;
+
+            const randomX = Math.max(10, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(10, Math.floor(Math.random() * maxY));
+
+            runawayBtn.style.left = `${randomX}px`;
+            runawayBtn.style.top = `${randomY}px`;
+
+            dodges++;
+            dodgeCounter.innerText = dodges;
+            playSound('quack');
+
+            // Show Taunt
+            gameMessage.classList.remove('hidden');
+            gameMessage.innerText = funnyTaunts[Math.floor(Math.random() * funnyTaunts.length)];
+
+            if (dodges === 10) {
+                alert("🏆 ACHIEVEMENT UNLOCKED: Ultra Reflexes! You're officially in the Top 1% of gigglers!");
+                confetti({ particleCount: 100, spread: 70 });
+            }
+        }
+
+        runawayBtn.addEventListener('mouseenter', moveButtonAway);
+        runawayBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveButtonAway(e);
+        });
+
+        runawayBtn.addEventListener('click', () => {
+            playSound('victory');
+            confetti({ particleCount: 200, spread: 100 });
+            alert("🎉 YOU ACTUALLY CAUGHT IT! You win infinite bragging rights & pure dopamine!");
+        });
+
+        /* -------------------------------------------------------------
+           5. SOUNDBOARD INTERACTION
+           ------------------------------------------------------------- */
+        document.querySelectorAll('.sound-pad-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const sound = btn.getAttribute('data-sound');
+                playSound(sound);
+            });
+        });
+
+        /* -------------------------------------------------------------
+           6. ROAST GENERATOR
+           ------------------------------------------------------------- */
+        const roastDb = {
+            tabs: "💡 Diagnosis: You don't have browser tabs, you have an anxiety zoo. You will never read tab #37 from 2023.",
+            snack: "🍕 Diagnosis: That shredded cheese straight from the fridge at 2:14 AM was a culinary masterpiece and nobody can judge you.",
+            gym: "🏋️ Diagnosis: The gym misses you too. Don't worry, lifting your emotional baggage counts as progressive overload.",
+            reply: "💬 Diagnosis: 'Sorry just seeing this!' — You, who stared at the notification banner for 45 seconds before swiping it away."
+        };
+
+        document.querySelectorAll('.roast-pill').forEach(pill => {
+            pill.addEventListener('click', function() {
+                playSound('slap');
+                const roastKey = this.getAttribute('data-roast');
+                const output = document.getElementById('roast-output');
+                output.innerText = roastDb[roastKey];
+                output.classList.add('bg-brand-pink/20');
+                setTimeout(() => output.classList.remove('bg-brand-pink/20'), 400);
+            });
+        });
+
+        /* -------------------------------------------------------------
+           7. EMERGENCY DOPAMINE HERO BUTTON & CONFETTI
+           ------------------------------------------------------------- */
+        const heroConfettiBtn = document.getElementById('hero-confetti-btn');
+        heroConfettiBtn.addEventListener('click', () => {
+            playSound('victory');
+            confetti({
+                particleCount: 120,
+                spread: 80,
+                origin: { y: 0.6 }
+            });
+
+            // Increment Target Count live
+            incrementDailyTarget();
+        });
+
+        /* -------------------------------------------------------------
+           8. TARGET TRAFFIC (100+ SMILES) PROGRESS TRACKER
+           ------------------------------------------------------------- */
+        let currentSmiles = 86;
+        function incrementDailyTarget() {
+            if (currentSmiles < 150) {
+                currentSmiles++;
+                document.getElementById('target-count-nav').innerText = currentSmiles;
+                document.getElementById('target-count-hero').innerText = currentSmiles;
+                
+                const percentage = Math.min(100, (currentSmiles / 100) * 100);
+                document.getElementById('nav-progress-bar').style.width = `${percentage}%`;
+
+                if (currentSmiles === 100) {
+                    triggerMegaParty();
+                }
+            }
+        }
+
+        function triggerMegaParty() {
+            playSound('airhorn');
+            confetti({
+                particleCount: 300,
+                spread: 120,
+                origin: { y: 0.5 }
+            });
+            alert("🌟 MILESTONE REACHED: Over 100 happy visitors today! You made the world 1% lighter!");
+        }
+
+        /* -------------------------------------------------------------
+           9. NEWSLETTER / LAUGH CLUB
+           ------------------------------------------------------------- */
+        document.getElementById('laugh-club-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            playSound('victory');
+            confetti({
+                particleCount: 150,
+                spread: 90
+            });
+            const email = document.getElementById('email-input').value;
+            alert(`🎉 Welcome to the Club, ${email}! Your first emergency chuckle rocket has been dispatched!`);
+            document.getElementById('email-input').value = '';
+            incrementDailyTarget();
+        });
+
+        /* -------------------------------------------------------------
+           10. SHARE FUNCTIONALITY
+           ------------------------------------------------------------- */
+        function sharePage() {
+            playSound('pop');
+            if (navigator.share) {
+                navigator.share({
+                    title: 'GiggleForge — 100+ Laugh Traffic Machine',
+                    text: 'I just laughed way too hard at this. Check it out!',
+                    url: window.location.href,
+                }).catch(() => {});
+            } else {
+                navigator.clipboard.writeText(window.location.href);
+                alert("🔗 Link copied! Send it to a friend who needs a smile today!");
+            }
+        }
+
+        // Live stats ticking upward slowly for realism
+        setInterval(() => {
+            const statEl = document.getElementById('stat-laughs');
+            if (statEl) {
+                let current = parseInt(statEl.innerText.replace(',', ''));
+                statEl.innerText = (current + Math.floor(Math.random() * 3 + 1)).toLocaleString();
+            }
+        }, 4000);
+    </script>
+</body>
+</html>
+```
